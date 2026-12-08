@@ -1,7 +1,14 @@
 import { createClient } from 'next-sanity'
 import { createImageUrlBuilder } from '@sanity/image-url'
 
-const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!
+// Without a project ID (e.g. a Vercel project missing its env vars) the client
+// would throw at import and fail the whole build. Fall back to a placeholder:
+// pages already skip Sanity fetches when the env var is absent.
+export const hasSanity = Boolean(process.env.NEXT_PUBLIC_SANITY_PROJECT_ID)
+const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'missing-project-id'
+if (!hasSanity && typeof window === 'undefined') {
+  console.warn('[sanity] NEXT_PUBLIC_SANITY_PROJECT_ID is not set; CMS content is disabled.')
+}
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production'
 
 export const client = createClient({
