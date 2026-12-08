@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Fragment } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { FaRegCalendar, FaWhatsapp, FaInstagram } from 'react-icons/fa'
@@ -38,6 +38,78 @@ const CATEGORY_LABELS: Record<string, string> = {
   community: 'Community Events',
   counsellingEvent: 'Counselling Events',
 }
+
+const PARENTING_FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSfcGtKCGC6ChSAX5Y1wqtAJR63Y_yzcEo7NEZcT0wCNIirJrQ/viewform'
+
+const PARENTING_TOPICS = [
+  'Effective communication with children and teenagers',
+  'Positive parenting and discipline',
+  "Understanding children's emotional needs",
+  'Managing challenging behaviours',
+  'Strengthening parent-child relationships',
+  'Navigating the teenage years',
+]
+
+// The Wellness Blueprint, WhatsApp group series (from its flyer).
+const BLUEPRINT_TOPICS = [
+  { title: 'Is it wrong to question God?', sub: 'When faith meets doubt', ref: 'Mark 9:24' },
+  { title: 'Where are you, God?', sub: 'When God feels silent', ref: 'Psalm 13:1–2' },
+  { title: "My parents' faith or my faith?", sub: 'Building a personal relationship with God', ref: 'Joshua 24:15 · John 4:42' },
+  { title: 'I love God, but I keep falling', sub: 'The struggle with sin, habits and temptation', ref: 'Romans 7:19–25 · Romans 8:1' },
+  { title: 'Church hurt is real', sub: 'When the people of God hurt you', ref: 'Psalm 147:3 · Hebrews 12:2' },
+  { title: "God's will or my will?", sub: 'Relationships, career and major life decisions', ref: 'Proverbs 3:5–6 · Romans 12:2' },
+  { title: 'Why am I still struggling?', sub: 'Faith, anxiety, emotional pain and mental health', ref: '1 Kings 19:4–8 · Philippians 4:6–7' },
+  { title: 'Faith in the real world', sub: 'Staying rooted when everything competes for your heart', ref: 'Romans 12:2 · Colossians 2:6–7' },
+]
+
+// Dr Mugabe's talks, taken from the event flyers in /public/Images/flyers.
+const SPEAKING = [
+  {
+    id: 'family-life-day',
+    event: 'Family Life Day',
+    eyebrow: 'Guest speaker · Family Life Day',
+    theme: 'I will go with my family: family mental health',
+    summary:
+      'Dr Mugabe is the speaker at the Seventh-day Adventist Church Family Life Day, a full day on strengthening families and caring for mental health at home.',
+    quote: '',
+    details: [
+      ['Speaker', 'Dr Mugabe'],
+      ['Venue', 'Glenview 3 Main Church (SDA)'],
+      ['Time', '8.30 – 16.45'],
+      ['Theme verse', '2 Timothy 3:16–17'],
+      ['Theme song', 'Hymn 194'],
+    ],
+    flyer: '/Images/flyers/family-life-day-dr-mugabe.webp',
+    width: 742,
+    height: 1080,
+    alt: "Family Life Day flyer, Seventh-day Adventist Church Glenview 3: theme 'I will go with my family, family mental health', speaker Dr Mugabe, 8.30 to 16.45",
+    cta: 'Ask about this event',
+    whatsapp: 'Hello, I would like details about Family Life Day with Dr Mugabe.',
+  },
+  {
+    id: 'zaam-day',
+    event: 'ZAAM Day',
+    eyebrow: 'Guest speaker · ZAAM Day · 28 November 2026',
+    theme: 'Bloom where you are planted',
+    summary:
+      'A special Sabbath of hope, compassion and care for Zimbabwe Adventist AIDS Ministries (ZAAM) Day at Damofalls West SDA Church, with Dr Mugabe as guest speaker. All were welcome.',
+    quote:
+      '“Blessed is the man that trusteth in the LORD… For he shall be as a tree planted by the waters.” Jeremiah 17:7–8',
+    details: [
+      ['Speaker', 'Dr Mugabe'],
+      ['Date', 'Saturday, 28 November 2026'],
+      ['Venue', 'Damofalls West SDA Church'],
+      ['Ministry', 'Zimbabwe Adventist AIDS Ministries (ZAAM)'],
+    ],
+    flyer: '/Images/flyers/zaam-day-dr-mugabe.webp',
+    width: 900,
+    height: 1125,
+    alt: 'ZAAM Day flyer, Damofalls West Seventh-day Adventist Church: theme Bloom Where You Are Planted, guest speaker Dr Mugabe, Saturday 28 November 2026',
+    cta: 'Invite Dr Mugabe to speak',
+    whatsapp: 'Hello, I would like to invite Dr Mugabe to speak at our event.',
+  },
+]
 
 export default function EventsPage() {
   const [upcomingEvents, setUpcomingEvents] = useState<SanityEvent[]>([])
@@ -83,52 +155,196 @@ export default function EventsPage() {
         </p>
       </section>
 
-      {/* Featured speaking engagement (from the event flyer) */}
-      <section style={{ background: 'var(--white)', padding: '80px 5% 0' }} aria-labelledby="family-life-day">
+      {/* Programmes open to join */}
+      <section style={{ background: 'var(--white)', padding: '80px 5% 0' }} aria-labelledby="programmes">
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div className="featured-event">
+          <h2 id="programmes" className="section-title" style={{ marginBottom: '12px' }}>Join a <em>programme</em></h2>
+          <p className="section-body" style={{ marginBottom: '40px' }}>
+            Online workshops and group series with Dr M. Mugabe that you can join from anywhere.
+          </p>
+
+          <article id="teen-parenting-workshop" className="programme-card" aria-labelledby="tpw-title">
+            <div>
+              <span className="section-eyebrow">Online workshop · Google Meet · US$2</span>
+              <h3 id="tpw-title" className="section-title" style={{ margin: '8px 0 12px', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)' }}>
+                Teen parenting: raising confident, respectful and <em>resilient</em> children
+              </h3>
+              <p className="section-body">
+                Parenting in today&apos;s changing world can be challenging. Join Dr M. Mugabe, family
+                therapist, youth counsellor and life coach, for practical strategies to raise emotionally
+                healthy children. For parents, guardians, caregivers and teachers of children aged 10–18.
+              </p>
+              <a
+                href={PARENTING_FORM_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary"
+                style={{ display: 'inline-flex', marginTop: '24px' }}
+              >
+                Register for the workshop
+              </a>
+              <p style={{ fontSize: '0.82rem', color: 'var(--text-soft)', marginTop: '12px' }}>
+                Registration is a short Google Form. The US$2 fee is paid before the session; you&apos;ll
+                receive the Google Meet invitation by email.
+              </p>
+            </div>
+            <div>
+              <h4 className="body-strong" style={{ color: 'var(--ink)', marginBottom: '12px' }}>Topics in the series</h4>
+              <ul className="check-list">
+                {PARENTING_TOPICS.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+            </div>
+          </article>
+
+          <article id="wellness-blueprint" className="featured-event" style={{ marginTop: '28px' }} aria-labelledby="wb-title">
             <a
-              href="/Images/flyers/family-life-day-dr-mugabe.webp"
+              href="/Images/flyers/wellness-blueprint-whatsapp-series.webp"
               target="_blank"
               rel="noreferrer"
-              aria-label="Open the full Family Life Day flyer"
+              aria-label="Open the full Wellness Blueprint flyer"
               style={{ display: 'block', borderRadius: '14px', overflow: 'hidden', boxShadow: 'var(--shadow-product)' }}
             >
               <Image
-                src="/Images/flyers/family-life-day-dr-mugabe.webp"
-                alt="Family Life Day flyer, Seventh-day Adventist Church Glenview 3: theme 'I will go with my family, family mental health', speaker Dr Mugabe, 8.30 to 16.45"
-                width={742}
+                src="/Images/flyers/wellness-blueprint-whatsapp-series.webp"
+                alt="The Wellness Blueprint with Dr Mugabe, WhatsApp group series flyer: Spiritual Growth and Faith Struggles in Young Adults, eight topics"
+                width={720}
                 height={1080}
                 sizes="(max-width: 900px) 360px, 340px"
                 style={{ width: '100%', height: 'auto', display: 'block' }}
               />
             </a>
             <div>
-              <span className="section-eyebrow">Guest speaker · Family Life Day</span>
-              <h2 id="family-life-day" className="section-title" style={{ margin: '8px 0 12px' }}>
-                I will go with my family: <em>family mental health</em>
-              </h2>
+              <span className="section-eyebrow">WhatsApp group series</span>
+              <h3 id="wb-title" className="section-title" style={{ margin: '8px 0 12px', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)' }}>
+                The Wellness Blueprint: spiritual growth &amp; <em>faith struggles</em> in young adults
+              </h3>
               <p className="section-body">
-                Dr Mugabe is the speaker at the Seventh-day Adventist Church Family Life Day, a full day
-                on strengthening families and caring for mental health at home.
+                Real conversations, practical tools and biblical insight with Dr Mucha Mugabe: clinical
+                scientist, family mental health therapist, life coach, counsellor and evangelist.
               </p>
-              <dl>
-                <dt>Speaker</dt><dd>Dr Mugabe</dd>
-                <dt>Venue</dt><dd>Glenview 3 Main Church (SDA)</dd>
-                <dt>Time</dt><dd>8.30 – 16.45</dd>
-                <dt>Theme verse</dt><dd>2 Timothy 3:16–17</dd>
-                <dt>Theme song</dt><dd>Hymn 194</dd>
-              </dl>
+              <ol className="blueprint-list">
+                {BLUEPRINT_TOPICS.map((t) => (
+                  <li key={t.title}>
+                    <strong>{t.title}</strong> <span>{t.sub}</span> <small>{t.ref}</small>
+                  </li>
+                ))}
+              </ol>
               <a
-                href="https://wa.me/263773214886?text=Hello%2C%20I%20would%20like%20details%20about%20Family%20Life%20Day%20with%20Dr%20Mugabe."
+                href={`https://wa.me/263773214886?text=${encodeURIComponent('Hello, I would like to join The Wellness Blueprint WhatsApp group.')}`}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-primary"
-                style={{ display: 'inline-flex', gap: '8px', alignItems: 'center' }}
+                style={{ display: 'inline-flex', gap: '8px', alignItems: 'center', background: '#25D366' }}
               >
-                <FaWhatsapp /> Ask about this event
+                <FaWhatsapp /> Ask to join the group
               </a>
             </div>
+          </article>
+
+          <article id="week-of-prayer" className="featured-event" style={{ marginTop: '28px' }} aria-labelledby="wop-title">
+            <a
+              href="/Images/flyers/wellness-blueprint-week-of-prayer.webp"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open the full Week of Prayer flyer"
+              style={{ display: 'block', borderRadius: '14px', overflow: 'hidden', boxShadow: 'var(--shadow-product)' }}
+            >
+              <Image
+                src="/Images/flyers/wellness-blueprint-week-of-prayer.webp"
+                alt="The Wellness Blueprint with Dr Mucha Mugabe, Week of Prayer flyer: send prayer requests on WhatsApp to 0717 267 093"
+                width={762}
+                height={1080}
+                sizes="(max-width: 900px) 360px, 340px"
+                style={{ width: '100%', height: 'auto', display: 'block' }}
+              />
+            </a>
+            <div>
+              <span className="section-eyebrow">The Wellness Blueprint · Healing the Inner Design</span>
+              <h3 id="wop-title" className="section-title" style={{ margin: '8px 0 12px', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)' }}>
+                Week of <em>prayer</em>
+              </h3>
+              <blockquote style={{ margin: '0 0 16px', paddingLeft: '16px', borderLeft: '3px solid var(--sage)', color: 'var(--ink-secondary)', fontStyle: 'italic', fontSize: '0.95rem' }}>
+                &ldquo;Cast all your anxiety on Him because He cares for you.&rdquo; 1 Peter 5:7
+              </blockquote>
+              <p className="section-body">
+                This week we are setting aside time to seek God&apos;s presence and lift one another up in
+                prayer. If you have a prayer request, for yourself, your family, your health, your work,
+                your studies or any other need, we would be honoured to pray with and for you.
+              </p>
+              <p className="section-body" style={{ marginTop: '12px' }}>
+                Inbox your prayer request on WhatsApp to <strong>0717 267 093</strong>. All prayer requests are treated with strict confidentiality. You do not have to walk alone.
+              </p>
+              <a
+                href={`https://wa.me/263717267093?text=${encodeURIComponent('Hello, I have a prayer request for the Week of Prayer.')}`}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary"
+                style={{ display: 'inline-flex', gap: '8px', alignItems: 'center', background: '#25D366', marginTop: '24px' }}
+              >
+                <FaWhatsapp /> Send a prayer request
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* Dr Mugabe speaking engagements (from event flyers) */}
+      <section style={{ background: 'var(--white)', padding: '80px 5% 0' }} aria-labelledby="speaking">
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <h2 id="speaking" className="section-title" style={{ marginBottom: '12px' }}>Dr Mugabe <em>speaking</em></h2>
+          <p className="section-body" style={{ marginBottom: '40px' }}>
+            Talks on family life, mental health and hope at churches and community gatherings.
+          </p>
+          <div style={{ display: 'grid', gap: '28px' }}>
+            {SPEAKING.map((talk) => (
+              <article className="featured-event" key={talk.id} aria-labelledby={talk.id}>
+                <a
+                  href={talk.flyer}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open the full ${talk.event} flyer`}
+                  style={{ display: 'block', borderRadius: '14px', overflow: 'hidden', boxShadow: 'var(--shadow-product)' }}
+                >
+                  <Image
+                    src={talk.flyer}
+                    alt={talk.alt}
+                    width={talk.width}
+                    height={talk.height}
+                    sizes="(max-width: 900px) 360px, 340px"
+                    style={{ width: '100%', height: 'auto', display: 'block' }}
+                  />
+                </a>
+                <div>
+                  <span className="section-eyebrow">{talk.eyebrow}</span>
+                  <h3 id={talk.id} className="section-title" style={{ margin: '8px 0 12px', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)' }}>
+                    {talk.theme}
+                  </h3>
+                  <p className="section-body">{talk.summary}</p>
+                  {talk.quote && (
+                    <blockquote style={{ margin: '16px 0 0', paddingLeft: '16px', borderLeft: '3px solid var(--sage)', color: 'var(--ink-secondary)', fontStyle: 'italic', fontSize: '0.95rem' }}>
+                      {talk.quote}
+                    </blockquote>
+                  )}
+                  <dl>
+                    {talk.details.map(([k, v]) => (
+                      <Fragment key={k}>
+                        <dt>{k}</dt>
+                        <dd>{v}</dd>
+                      </Fragment>
+                    ))}
+                  </dl>
+                  <a
+                    href={`https://wa.me/263773214886?text=${encodeURIComponent(talk.whatsapp)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-primary"
+                    style={{ display: 'inline-flex', gap: '8px', alignItems: 'center' }}
+                  >
+                    <FaWhatsapp /> {talk.cta}
+                  </a>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

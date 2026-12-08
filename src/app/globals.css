@@ -1557,7 +1557,46 @@ footer {
 }
 .featured-event dt { color: var(--ink-tertiary); font-weight: 600; }
 .featured-event dd { margin: 0; color: var(--ink); }
+.programme-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 40px;
+  background: var(--sage-pale);
+  border-radius: 18px;
+  padding: 32px;
+}
+.check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.check-list li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.check-list li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 5px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--sage-dark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.blueprint-list {
+  margin: 20px 0 24px;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.blueprint-list span { color: var(--ink-secondary); }
+.blueprint-list small { display: block; color: var(--ink-tertiary); font-size: 12.5px; }
 @media (max-width: 900px) {
+  .programme-card { grid-template-columns: 1fr; padding: 22px; gap: 24px; }
   .pricing-layout,
   .featured-event { grid-template-columns: 1fr; }
   .flyer-figure { position: static; max-width: 420px; margin: 0 auto; }

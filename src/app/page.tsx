@@ -600,9 +600,10 @@ export default function Home() {
           <div className="grid-3">
             {[
               {
-                title: "Parenting in the Digital Age",
-                date: "Coming soon",
-                price: "Registration opens shortly",
+                title: "Teen Parenting Workshop",
+                date: "Online · Google Meet",
+                price: "US$2 · Registration open",
+                href: "/events#teen-parenting-workshop",
               },
               {
                 title: "Couples Communication Workshop",
@@ -625,7 +626,7 @@ export default function Home() {
                 <span className="event-date">{event.date}</span>
                 <h3 className="event-title">{event.title}</h3>
                 <p className="event-price">{event.price}</p>
-                <Link href="/events" className="link-sage" style={{ fontSize: "14px" }}>
+                <Link href={"href" in event && event.href ? event.href : "/events"} className="link-sage" style={{ fontSize: "14px" }}>
                   Learn more →
                 </Link>
               </Reveal>
