@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { FaWhatsapp, FaEnvelope, FaInstagram, FaFacebook } from 'react-icons/fa'
+import { FaWhatsapp, FaEnvelope, FaInstagram, FaFacebook, FaYoutube } from 'react-icons/fa'
 
 const SERVICES = [
   'Website Feedback',
@@ -156,6 +156,10 @@ export default function ContactPage() {
                 <FaWhatsapp style={{ fontSize: '1.2rem' }} />
                 +263 77 321 4886
               </a>
+              <a href="https://wa.me/263717267093" target="_blank" rel="noreferrer" aria-label="WhatsApp +263 71 726 7093" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 16px', background: '#25D366', color: '#fff', borderRadius: '12px', textDecoration: 'none', fontWeight: '700', fontSize: '0.9rem', marginBottom: '10px' }}>
+                <FaWhatsapp style={{ fontSize: '1.2rem' }} />
+                +263 71 726 7093
+              </a>
               <a href="mailto:nestlingsafespace@gmail.com" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 16px', background: 'var(--white)', color: 'var(--text-mid)', borderRadius: '12px', textDecoration: 'none', fontSize: '0.88rem', border: '1px solid var(--cream-dark)' }}>
                 <FaEnvelope style={{ color: 'var(--sage)' }} />
                 nestlingsafespace@gmail.com
@@ -173,6 +177,10 @@ export default function ContactPage() {
                 <a href="https://www.facebook.com/profile.php?id=61580743690158" target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', background: 'var(--white)', borderRadius: '10px', textDecoration: 'none', color: 'var(--text-mid)', fontSize: '0.88rem', border: '1px solid var(--cream-dark)' }}>
                   <FaFacebook style={{ color: '#1877F2', fontSize: '1.1rem' }} />
                   The Nestling Space
+                </a>
+                <a href="https://www.youtube.com/@nestlingspace" target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', background: 'var(--white)', borderRadius: '10px', textDecoration: 'none', color: 'var(--text-mid)', fontSize: '0.88rem', border: '1px solid var(--cream-dark)' }}>
+                  <FaYoutube style={{ color: '#FF0000', fontSize: '1.1rem' }} />
+                  @nestlingspace
                 </a>
               </div>
             </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaInstagram, FaWhatsapp, FaEnvelope, FaFacebookF } from "react-icons/fa";
+import { FaInstagram, FaWhatsapp, FaEnvelope, FaFacebookF, FaYoutube } from "react-icons/fa";
 
 export default function Footer() {
   return (
@@ -46,6 +46,15 @@ export default function Footer() {
             >
               <FaFacebookF />
             </a>
+            <a
+              href="https://www.youtube.com/@nestlingspace"
+              target="_blank"
+              rel="noreferrer"
+              className="social-btn"
+              aria-label="YouTube"
+            >
+              <FaYoutube />
+            </a>
           </div>
         </div>
 
@@ -75,6 +84,11 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <p>© 2026 The Nestling Space. All rights reserved.</p>
+        <p>
+          WhatsApp <a href="https://wa.me/263773214886" target="_blank" rel="noreferrer">+263 77 321 4886</a>
+          {" · "}
+          <a href="https://wa.me/263717267093" target="_blank" rel="noreferrer">+263 71 726 7093</a>
+        </p>
         <p>Dr. M. Mugabe &amp; Team · Harare, Zimbabwe</p>
       </div>
     </footer>

@@ -1364,6 +1364,11 @@ footer {
   color: rgba(253,240,238,0.38);
   letter-spacing: -0.1px;
 }
+.footer-bottom a {
+  color: rgba(253,240,238,0.75);
+  text-decoration: none;
+}
+.footer-bottom a:hover { color: #fff; text-decoration: underline; }
 
 /* =============================================
    PAGE HERO (inner pages)

@@ -59,6 +59,11 @@ const jsonLd = {
   sameAs: [
     "https://www.instagram.com/nestling_safe_space",
     "https://www.facebook.com/profile.php?id=61580743690158",
+    "https://www.youtube.com/@nestlingspace",
+  ],
+  contactPoint: [
+    { "@type": "ContactPoint", telephone: "+263773214886", contactType: "customer service" },
+    { "@type": "ContactPoint", telephone: "+263717267093", contactType: "customer service" },
   ],
 };
 
