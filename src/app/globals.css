@@ -737,7 +737,10 @@ nav#navbar {
 
 /* Nexora-style split-line hero headline */
 .hero-split {
-  margin-bottom: 28px;
+  margin: 0 0 28px;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
 }
 
 .hero-line-wrap {
@@ -1441,4 +1444,121 @@ footer {
   .hero-headline { font-size: 36px; }
   .hero-actions { flex-direction: column; align-items: center; }
   .pillars-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================
+   PRICING + FLYERS
+============================================= */
+.pricing-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.price-table-wrap {
+  background: var(--white);
+  border-radius: 18px;
+  overflow-x: auto;
+}
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  color: var(--ink);
+}
+.price-table caption {
+  text-align: left;
+  padding: 20px 22px 4px;
+  font-size: 13px;
+  color: var(--ink-tertiary);
+}
+.price-table th,
+.price-table td {
+  padding: 13px 22px;
+  text-align: left;
+  border-bottom: 1px solid var(--divider);
+}
+.price-table thead th {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+.price-table td:not(:first-child),
+.price-table thead th:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.price-table tbody tr:last-child th,
+.price-table tbody tr:last-child td { border-bottom: none; }
+.price-table tbody th { font-weight: 500; }
+.price-table .price-free { color: var(--sage-dark); font-weight: 600; }
+.price-table .price-sub { display: block; font-size: 12px; font-weight: 400; color: var(--ink-tertiary); }
+.price-notes {
+  margin-top: 16px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: var(--sage-pale);
+  font-size: 14px;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+.price-notes li { margin-left: 18px; }
+.flyer-figure {
+  margin: 0;
+  position: sticky;
+  top: 96px;
+}
+.flyer-figure a { display: block; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-product); }
+.flyer-figure img { width: 100%; height: auto; display: block; }
+.flyer-figure figcaption {
+  font-size: 13px;
+  color: var(--ink-tertiary);
+  margin-top: 10px;
+  text-align: center;
+}
+.audience-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.audience-list li {
+  padding: 8px 16px;
+  border-radius: 50px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 14px;
+}
+.featured-event {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  background: var(--cream);
+  border-radius: 18px;
+  padding: 32px;
+}
+.featured-event dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 20px;
+  margin: 20px 0 24px;
+  font-size: 15px;
+}
+.featured-event dt { color: var(--ink-tertiary); font-weight: 600; }
+.featured-event dd { margin: 0; color: var(--ink); }
+@media (max-width: 900px) {
+  .pricing-layout,
+  .featured-event { grid-template-columns: 1fr; }
+  .flyer-figure { position: static; max-width: 420px; margin: 0 auto; }
+  .featured-event { padding: 20px; gap: 24px; }
+  .featured-event > :first-child { max-width: 360px; margin: 0 auto; width: 100%; }
+}
+@media (max-width: 480px) {
+  .price-table th, .price-table td { padding: 11px 14px; font-size: 14px; }
 }

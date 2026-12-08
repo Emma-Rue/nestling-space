@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "../components/MotionReveal";
 import { client } from "@/lib/sanity";
+import { sessionPrices } from "@/lib/prices";
 
 const defaultFeaturedServices = [
   {
@@ -108,6 +109,35 @@ const defaultFullServices = [
   },
 ];
 
+const priceNotes = [
+  "Your first session usually takes about 2 hours 30 minutes.",
+  "The first 30 minutes are a free personality discovery session.",
+  "Follow-up sessions are 1 hour.",
+  "Home visits cover a 0–20 km radius; beyond 20 km, extra fuel charges apply.",
+];
+
+const otherProgrammes = [
+  { title: "Premarital Counselling", description: "Build a strong foundation for a lasting marriage." },
+  { title: "Baby Shower Talks", description: "Parenthood preparation and emotional wellbeing for parents-to-be." },
+  { title: "Bridal Shower Sessions", description: "Marriage preparation and relationship guidance for brides." },
+  { title: "Conflict Resolution", description: "Manage differences and build healthier relationships." },
+  { title: "Communication Skills Training", description: "Learn to listen, understand and connect better." },
+  { title: "Parenting Support Programmes", description: "Practical tools for raising confident children." },
+  { title: "Adolescent Support", description: "Guidance for teenage challenges and transitions." },
+  { title: "Life Coaching", description: "Personal and professional growth." },
+  { title: "Workplace Mental Health", description: "Employee wellness workshops and counselling." },
+  { title: "Church & Community Programmes", description: "Marriage enrichment, parenting and mental health talks." },
+];
+
+const audiences = [
+  "Individuals",
+  "Couples",
+  "Families",
+  "Students & schools",
+  "Organisations & corporates",
+  "Churches & communities",
+];
+
 const deliveryMethods = [
   "Face-to-face counselling in a private and confidential setting",
   "Online telehealth sessions for remote accessibility",
@@ -163,7 +193,7 @@ export default function ServicesPage() {
 
   // Header content overrides
   const pageEyebrow = sanityData?.eyebrow ?? "Our Services";
-  const pageTitle = sanityData?.titleText ?? "What we offer";
+  const pageTitle = sanityData?.titleText ?? "Counselling services & prices";
   const pageDescription = sanityData?.description ?? "Comprehensive counselling and training services designed for people, families, schools, churches, and workplaces.";
 
   // Mapping dynamic services list
@@ -228,6 +258,138 @@ export default function ServicesPage() {
         </div>
       </div>
 
+      {/* ======== PRICES ======== */}
+      <div className="tile tile-parchment" id="prices">
+        <div className="tile-inner-wide">
+          <Reveal className="section-header" variant="fade" amount={0.25}>
+            <span className="eyebrow section-eyebrow">Fees</span>
+            <h2
+              className="display-large"
+              style={{ color: "var(--ink)", marginTop: "8px", marginBottom: "12px" }}
+            >
+              Counselling &amp; therapy prices
+            </h2>
+            <p className="body-text" style={{ color: "var(--ink-secondary)", maxWidth: "620px" }}>
+              Clear, upfront pricing for sessions of 45 minutes to 1 hour, in our rooms, online or at
+              your home. Every first visit starts with a free personality discovery session.
+            </p>
+          </Reveal>
+
+          <div className="pricing-layout">
+            <Reveal variant="fade" amount={0.15}>
+              <div className="price-table-wrap">
+                <table className="price-table">
+                  <caption>All prices in US dollars, per session (45 min – 1 hr)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Therapy</th>
+                      <th scope="col">Session</th>
+                      <th scope="col">Home visit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sessionPrices.map((row) => (
+                      <tr key={row.service}>
+                        <th scope="row">
+                          {row.service}
+                          {row.note && <span className="price-sub">{row.note}</span>}
+                        </th>
+                        <td className={row.inPerson === "Free" ? "price-free" : undefined}>{row.inPerson}</td>
+                        <td className={row.home === "Free" ? "price-free" : undefined}>
+                          {row.home === "—" ? <span aria-label="Not applicable">—</span> : row.home}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <ul className="price-notes">
+                {priceNotes.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+
+              <h3 className="body-strong" style={{ color: "var(--ink)", margin: "32px 0 12px" }}>
+                Who we work with
+              </h3>
+              <ul className="audience-list">
+                {audiences.map((a) => (
+                  <li key={a}>{a}</li>
+                ))}
+              </ul>
+
+              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "32px" }}>
+                <Link href="/book" className="btn-primary">
+                  Book a Session
+                </Link>
+                <a
+                  href="https://wa.me/263773214886?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20your%20counselling%20prices."
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-secondary"
+                >
+                  Ask on WhatsApp
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal variant="scaleUp" amount={0.15}>
+              <figure className="flyer-figure">
+                <a
+                  href="/Images/flyers/nestling-space-services-prices.webp"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Open the full services and prices flyer"
+                >
+                  <Image
+                    src="/Images/flyers/nestling-space-services-prices.webp"
+                    alt="The Nestling Space flyer: Healthy Minds, Stronger Relationships, Brighter Tomorrows, listing counselling services, prices and contact details"
+                    width={853}
+                    height={1280}
+                    sizes="(max-width: 900px) 420px, 33vw"
+                  />
+                </a>
+                <figcaption>Tap to view or save the full flyer</figcaption>
+              </figure>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+
+      {/* ======== OTHER PROGRAMMES ======== */}
+      <div className="tile tile-white">
+        <div className="tile-inner-wide">
+          <Reveal className="section-header" variant="fade" amount={0.25}>
+            <span className="eyebrow section-eyebrow">Programmes</span>
+            <h2
+              className="display-large"
+              style={{ color: "var(--ink)", marginTop: "8px", marginBottom: "12px" }}
+            >
+              Other services &amp; programmes
+            </h2>
+            <p className="body-text" style={{ color: "var(--ink-secondary)", maxWidth: "600px" }}>
+              Talks, training and coaching for life&apos;s milestones, for groups, workplaces, churches
+              and communities. Contact us for a quote.
+            </p>
+          </Reveal>
+          <div className="grid-3">
+            {otherProgrammes.map((p, index) => (
+              <Reveal
+                className="utility-card"
+                variant="scaleUp"
+                delay={(index % 3) * 0.06}
+                amount={0.2}
+                key={p.title}
+                style={{ background: "var(--cream)" }}
+              >
+                <h3>{p.title}</h3>
+                <p>{p.description}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* ======== ALL SERVICES WITH VIDEOS ======== */}
       <div className="tile tile-parchment">
         <div className="tile-inner-wide">
@@ -256,7 +418,7 @@ export default function ServicesPage() {
                 delay={(index % 3) * 0.08}
                 amount={0.2}
                 key={service.title}
-                style={{ display: "flex", flexDirection: "column", justifyContent: "between" }}
+                style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}
               >
                 <div>
                   <h3>

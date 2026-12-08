@@ -250,18 +250,18 @@ export default function Home() {
           <RevealSpan className="hero-eyebrow" variant="fade" delay={1.33}>
             {heroEyebrow}
           </RevealSpan>
-          <div className="hero-split">
-            <div className="hero-line-wrap">
+          <h1 className="hero-split">
+            <span className="hero-line-wrap">
               <RevealSpan className="hero-line-inner" variant="blurUp" delay={1.42}>
                 {heroLine1}
               </RevealSpan>
-            </div>
-            <div className="hero-line-wrap">
+            </span>{" "}
+            <span className="hero-line-wrap">
               <RevealSpan className="hero-line-inner line-2" variant="blurUp" delay={1.54}>
                 {heroLine2}
               </RevealSpan>
-            </div>
-          </div>
+            </span>
+          </h1>
           <Reveal className="hero-subtext" variant="fade" delay={1.62}>
             {heroSubtext}
           </Reveal>

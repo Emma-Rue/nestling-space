@@ -83,6 +83,56 @@ export default function EventsPage() {
         </p>
       </section>
 
+      {/* Featured speaking engagement (from the event flyer) */}
+      <section style={{ background: 'var(--white)', padding: '80px 5% 0' }} aria-labelledby="family-life-day">
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <div className="featured-event">
+            <a
+              href="/Images/flyers/family-life-day-dr-mugabe.webp"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open the full Family Life Day flyer"
+              style={{ display: 'block', borderRadius: '14px', overflow: 'hidden', boxShadow: 'var(--shadow-product)' }}
+            >
+              <Image
+                src="/Images/flyers/family-life-day-dr-mugabe.webp"
+                alt="Family Life Day flyer, Seventh-day Adventist Church Glenview 3: theme 'I will go with my family, family mental health', speaker Dr Mugabe, 8.30 to 16.45"
+                width={742}
+                height={1080}
+                sizes="(max-width: 900px) 360px, 340px"
+                style={{ width: '100%', height: 'auto', display: 'block' }}
+              />
+            </a>
+            <div>
+              <span className="section-eyebrow">Guest speaker · Family Life Day</span>
+              <h2 id="family-life-day" className="section-title" style={{ margin: '8px 0 12px' }}>
+                I will go with my family: <em>family mental health</em>
+              </h2>
+              <p className="section-body">
+                Dr Mugabe is the speaker at the Seventh-day Adventist Church Family Life Day, a full day
+                on strengthening families and caring for mental health at home.
+              </p>
+              <dl>
+                <dt>Speaker</dt><dd>Dr Mugabe</dd>
+                <dt>Venue</dt><dd>Glenview 3 Main Church (SDA)</dd>
+                <dt>Time</dt><dd>8.30 – 16.45</dd>
+                <dt>Theme verse</dt><dd>2 Timothy 3:16–17</dd>
+                <dt>Theme song</dt><dd>Hymn 194</dd>
+              </dl>
+              <a
+                href="https://wa.me/263773214886?text=Hello%2C%20I%20would%20like%20details%20about%20Family%20Life%20Day%20with%20Dr%20Mugabe."
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary"
+                style={{ display: 'inline-flex', gap: '8px', alignItems: 'center' }}
+              >
+                <FaWhatsapp /> Ask about this event
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Upcoming Events */}
       <section style={{ background: 'var(--white)', padding: '80px 5%' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
